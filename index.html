@@ -26,7 +26,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--navy-hi);outline-offset:3px}
@@ -88,7 +88,7 @@ nav a:hover{color:var(--fg)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* Carrusel circular */
-.ring-zone{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.ring-zone{margin-top:0;display:flex;flex-direction:column;align-items:center;gap:22px}
 .stage{width:100%;height:400px;perspective:1400px;position:relative;overflow:hidden}
 .ring{position:absolute;left:50%;top:20px;width:var(--w);height:360px;margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .slide{position:absolute;inset:0;background:linear-gradient(180deg,#0a0f22,#05070e);border:1px solid var(--navy-deep);border-radius:16px;padding:26px 26px 22px;backface-visibility:hidden;display:flex;flex-direction:column;gap:12px;transition:opacity .6s,border-color .4s}
@@ -116,7 +116,7 @@ nav a:hover{color:var(--fg)}
 @media (max-width:760px){.flow{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--navy);gap:18px}.flow div{padding:0 0 0 20px}.flow div::before{top:6px;left:-7px}}
 
 /* Galería en scroll flotante */
-.gallery{display:flex;flex-direction:column;gap:22px;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gallery{display:flex;flex-direction:column;gap:22px;margin-top:40px;overflow:hidden;max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:20px;width:max-content;animation:slide 70s linear infinite;padding-block:14px}
 .track.rev{animation-direction:reverse;animation-duration:80s}
 .gallery:hover .track{animation-play-state:paused}
@@ -156,6 +156,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 /* Fondo: cuadrícula cinética */
 #kgrid{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 main,footer{position:relative;z-index:1}
+
+/* Asistente de cotización */
+.chat-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 .98rem var(--body);cursor:pointer;box-shadow:0 10px 30px -6px rgba(39,71,184,.85)}
+.chat-fab:hover{background:var(--navy-hi)}
+.chat-fab svg{width:20px;height:20px}
+.chat-fab .dot{width:8px;height:8px;border-radius:50%;background:#ff8a1f;box-shadow:0 0 0 3px rgba(255,138,31,.25)}
+.chat{position:fixed;z-index:60;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));background:#05070e;border:1px solid var(--navy-deep);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(74,107,224,.15)}
+.chat-h{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line);background:#080b16}
+.chat-h .av{width:38px;height:38px;border-radius:50%;background:#0d1d55;display:grid;place-items:center;flex:none}
+.chat-h b{font-family:var(--display);font-size:1.05rem;display:block;line-height:1.1}
+.chat-h small{color:var(--muted);font-size:.78rem}
+.chat-h .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
+.chat-b{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:.95rem;line-height:1.45;white-space:pre-line;animation:pop .22s ease-out}
+.msg.bot{background:#0f1529;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:var(--navy);border-bottom-right-radius:5px;align-self:flex-end}
+.msg.sum{max-width:100%;background:#0a0f20;border:1px solid var(--navy);font-size:.9rem}
+.msg.sum h4{font-family:var(--display);color:#ff9a3c;font-size:1rem;margin:0 0 6px;letter-spacing:.04em}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.chips button{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--navy);background:transparent;color:#fff;font:500 .92rem var(--body);cursor:pointer}
+.chips button:hover,.chips button:focus-visible{background:var(--navy-deep)}
+.chips .wa{background:#1f9d55;border-color:#1f9d55;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.chips .wa svg{width:18px;height:18px}
+.chat-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#080b16}
+.chat-f input{flex:1;min-width:0;height:46px;border-radius:999px;border:1px solid var(--line);background:#0b0f1c;color:#fff;padding:0 16px;font:16px var(--body);outline:none}
+.chat-f input:focus{border-color:var(--navy-hi)}
+.chat-f button{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.chat-f button:disabled{opacity:.4}
+@media (max-width:560px){
+  .chat{inset:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0;right:0;bottom:0;padding-top:env(safe-area-inset-top,0px)}
+  .chat-fab{padding:14px 18px}
+  body.chat-open{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -197,14 +236,6 @@ main,footer{position:relative;z-index:1}
 
   <section id="sectores">
     <div class="wrap">
-      <p class="eyebrow">Sectores</p>
-      <h2>Tres sectores, un solo responsable.</h2>
-      <div class="cards" role="group" aria-label="Sectores">
-        <button class="card" data-i="0" aria-pressed="true"><span class="n">1</span><h3>Gubernamental</h3><p>Proyectos especializados, alumbrado y reencarpetamiento de vialidades.</p><span class="go">Ver descripción ↓</span></button>
-        <button class="card" data-i="1" aria-pressed="false"><span class="n">2</span><h3>Industrial</h3><p>Subestaciones, tableros, respaldo y energía solar.</p><span class="go">Ver descripción ↓</span></button>
-        <button class="card" data-i="2" aria-pressed="false"><span class="n">3</span><h3>Residencial</h3><p>Instalaciones, iluminación y mantenimiento.</p><span class="go">Ver descripción ↓</span></button>
-      </div>
-
       <div class="ring-zone">
         <div class="stage" id="stage">
           <div class="ring" id="ring">
@@ -269,9 +300,21 @@ main,footer{position:relative;z-index:1}
 
 <footer><div class="wrap"><span>© 2026 ELX · Ingeniería integral</span><span>Cobertura: toda la República Mexicana</span></div></footer>
 
-<a class="btn fab" href="https://wa.me/5217221333274" target="_blank" rel="noopener" aria-label="Contacto por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>Contacto
-</a>
+<button class="chat-fab" id="chatOpen" type="button" aria-haspopup="dialog" aria-controls="chat"><span class="dot" aria-hidden="true"></span>Cotizar ahora</button>
+<section class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Asistente de cotización ELX" hidden>
+  <div class="chat-h">
+    <span class="av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#ff8a1f" stroke="#ffb35c" stroke-width=".6"/></svg></span>
+    <div><b>Asistente ELX</b><small>Cotización en 1 minuto</small></div>
+    <button class="x" id="chatClose" type="button" aria-label="Cerrar asistente">✕</button>
+  </div>
+  <div class="chat-b" id="chatLog" aria-live="polite"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-f" id="chatForm" autocomplete="on">
+    <label for="chatIn" class="sr" style="position:absolute;left:-9999px">Escribe tu respuesta</label>
+    <input id="chatIn" type="text" placeholder="Escribe tu respuesta…" enterkeyhint="send">
+    <button type="submit" id="chatSend" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</section>
 
 <div class="lb" id="lb" hidden><button class="round" id="lbx" aria-label="Cerrar">✕</button><img id="lbimg" alt=""></div>
 
@@ -388,6 +431,74 @@ document.getElementById('copy').onclick=async()=>{
   document.addEventListener('pointerleave',()=>{tm={x:-9999,y:-9999}});
   size();if(!reduce)requestAnimationFrame(loop);else draw(performance.now());
 })();
+// Asistente de cotización
+(()=>{
+  const WA_NUM='5217221333274';
+  const WA_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>';
+  const $=id=>document.getElementById(id);
+  const chat=$('chat'),log=$('chatLog'),chips=$('chatChips'),form=$('chatForm'),inp=$('chatIn'),send=$('chatSend');
+  const SERV={
+    'Gubernamental':['Alumbrado público','Redes de media/baja tensión','Subestación o acometida','Obra civil y canalización','Otro'],
+    'Industrial':['Subestación / transformador','Tableros y mantenimiento','Planta de emergencia','Energía solar / LED','Automatización (PLC)','Otro'],
+    'Residencial / comercial':['Instalación eléctrica nueva','Falla o corto circuito','Cambio de cableado / centro de carga','Iluminación / ahorro de energía','Otro'],
+    'Vialidades':['Reencarpetamiento','Bacheo','Topes y señalamiento','Topografía','Otro']
+  };
+  const data={};let step=0,started=false;
+  const steps=[
+    {k:'nombre',q:'¡Hola! Soy el asistente de ELX. Te ayudo a preparar tu cotización.\n¿Cuál es tu nombre?',type:'text',ph:'Tu nombre'},
+    {k:'sector',q:n=>`Mucho gusto, ${data.nombre.split(' ')[0]}. ¿Para qué tipo de proyecto nos buscas?`,type:'chips',opts:()=>Object.keys(SERV)},
+    {k:'servicio',q:'¿Qué servicio necesitas?',type:'chips',opts:()=>SERV[data.sector]||['Otro']},
+    {k:'detalle',q:'Cuéntame brevemente qué necesitas: medidas, equipo, potencia, cantidad o lo que sepas.',type:'text',ph:'Ej. subestación de 150 kVA para nave industrial'},
+    {k:'ubicacion',q:'¿En qué ciudad o municipio es el trabajo?',type:'text',ph:'Ej. Toluca, Edo. Méx.'},
+    {k:'tiempo',q:'¿Para cuándo lo necesitas?',type:'chips',opts:()=>['Urgente (esta semana)','Este mes','1 a 3 meses','Solo estoy cotizando']},
+    {k:'contacto',q:'Por último, ¿a qué número o correo te contactamos?',type:'text',ph:'Teléfono o correo',inputmode:'tel'}
+  ];
+  const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const scroll=()=>{log.scrollTop=log.scrollHeight};
+  function add(text,who,cls){const d=document.createElement('div');d.className='msg '+who+(cls?' '+cls:'');d.innerHTML=text;log.appendChild(d);scroll();return d}
+  function bot(text,cb){const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
+    setTimeout(()=>{t.remove();add(esc(text),'bot');cb&&cb()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:550)}
+  function setChips(list,fn){chips.innerHTML='';list.forEach(o=>{const b=document.createElement('button');b.type='button';
+    if(typeof o==='object'){b.innerHTML=o.html;b.className=o.cls||'';b.onclick=o.fn}else{b.textContent=o;b.onclick=()=>fn(o)}chips.appendChild(b)})}
+  function ask(){const st=steps[step];const q=typeof st.q==='function'?st.q():st.q;
+    chips.innerHTML='';inp.value='';
+    bot(q,()=>{if(st.type==='chips'){setChips(st.opts(),answer);inp.placeholder='O escribe otra opción…'}else{inp.placeholder=st.ph||'Escribe tu respuesta…'}
+      inp.inputMode=st.inputmode||'text';if(matchMedia('(min-width:561px)').matches)inp.focus()})}
+  function answer(v){v=String(v).trim();if(!v)return;const st=steps[step];
+    if(st.k==='sector'&&!SERV[v])data.sector=v;else data[st.k]=v;
+    add(esc(v),'me');chips.innerHTML='';inp.value='';step++;
+    if(step<steps.length)ask();else finish()}
+  function resumen(){return `Nueva solicitud desde el sitio web ELX
+• Cliente: ${data.nombre}
+• Sector: ${data.sector}
+• Servicio: ${data.servicio}
+• Necesidad: ${data.detalle}
+• Ubicación: ${data.ubicacion}
+• Tiempo: ${data.tiempo}
+• Contacto: ${data.contacto}`}
+  function finish(){
+    bot('¡Listo! Este es el resumen de tu solicitud:',()=>{
+      add('<h4>RESUMEN DE COTIZACIÓN</h4>'+esc(resumen().split('\n').slice(1).join('\n')),'bot','sum');
+      bot('Envíalo por WhatsApp y un ingeniero de ELX te responde a la brevedad.',()=>{
+        const url='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(resumen());
+        chips.innerHTML='';
+        const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='wa';
+        a.style.cssText='min-height:44px;padding:10px 16px;border-radius:999px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;background:#1f9d55';
+        a.innerHTML=WA_ICON+'Enviar por WhatsApp';chips.appendChild(a);
+        const r=document.createElement('button');r.type='button';r.textContent='Empezar de nuevo';r.onclick=restart;chips.appendChild(r);
+        inp.placeholder='Solicitud lista';
+      });
+    });
+  }
+  function restart(){log.innerHTML='';chips.innerHTML='';for(const k in data)delete data[k];step=0;ask()}
+  form.addEventListener('submit',e=>{e.preventDefault();if(step<steps.length)answer(inp.value)});
+  function open(){chat.hidden=false;document.body.classList.add('chat-open');$('chatOpen').hidden=true;if(!started){started=true;ask()}}
+  function close(){chat.hidden=true;document.body.classList.remove('chat-open');$('chatOpen').hidden=false;$('chatOpen').focus()}
+  $('chatOpen').onclick=open;$('chatClose').onclick=close;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden)close()});
+  document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+})();
+
 </script>
 
 </body>
